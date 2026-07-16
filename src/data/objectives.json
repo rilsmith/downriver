@@ -1,0 +1,98 @@
+[
+  {
+    "id": "reach_end_fast",
+    "name": "Reach the End Quickly",
+    "description": "Finish the expedition in 12 tiles or fewer",
+    "tagWeights": { "fast": 2, "slow": -2 },
+    "scoreBonus": 5,
+    "check": { "type": "tilesMax", "value": 12 }
+  },
+  {
+    "id": "preserve_food",
+    "name": "Preserve Food Stores",
+    "description": "End with Food at 5 or higher",
+    "tagWeights": { "safe": 1, "slow": 1, "fast": -1 },
+    "scoreBonus": 4,
+    "check": { "type": "resourceMin", "resource": "food", "value": 5 }
+  },
+  {
+    "id": "map_most",
+    "name": "Map the River",
+    "description": "Visit 8 or more unique tile types",
+    "tagWeights": { "explore": 2, "discover": 1, "fast": -1 },
+    "scoreBonus": 4,
+    "check": { "type": "uniqueTiles", "value": 8 }
+  },
+  {
+    "id": "keep_everyone_alive",
+    "name": "Keep Everyone Alive",
+    "description": "Health never dropped below 3",
+    "tagWeights": { "safe": 2, "risk": -2, "boat_safe": 1 },
+    "scoreBonus": 5,
+    "check": { "type": "healthNeverBelow", "value": 3 }
+  },
+  {
+    "id": "collect_discoveries",
+    "name": "Collect Discoveries",
+    "description": "Choose 4 or more discovery options",
+    "tagWeights": { "discover": 3, "explore": 1, "fast": -1 },
+    "scoreBonus": 3,
+    "check": { "type": "tagCount", "tag": "discover", "value": 4 }
+  },
+  {
+    "id": "preserve_boats",
+    "name": "Preserve the Boats",
+    "description": "End with Boat Integrity at 5 or higher",
+    "tagWeights": { "boat_safe": 2, "repair": 2, "boat_risk": -3 },
+    "scoreBonus": 4,
+    "check": { "type": "resourceMin", "resource": "boat", "value": 5 }
+  },
+  {
+    "id": "high_morale",
+    "name": "Maintain Morale",
+    "description": "End with Morale at 4 or higher",
+    "tagWeights": { "morale": 2, "safe": 1, "risk": -1 },
+    "scoreBonus": 3,
+    "check": { "type": "resourceMin", "resource": "morale", "value": 4 }
+  },
+  {
+    "id": "risk_taker",
+    "name": "Bold Explorer",
+    "description": "Choose 3 or more risky options",
+    "tagWeights": { "risk": 2, "fast": 1, "safe": -2 },
+    "scoreBonus": 3,
+    "check": { "type": "tagCount", "tag": "risk", "value": 3 }
+  },
+  {
+    "id": "cautious_leader",
+    "name": "Safety First",
+    "description": "Choose 5 or more safe options",
+    "tagWeights": { "safe": 2, "boat_safe": 1, "risk": -2 },
+    "scoreBonus": 3,
+    "check": { "type": "tagCount", "tag": "safe", "value": 5 }
+  },
+  {
+    "id": "feed_the_crew",
+    "name": "Well Fed Crew",
+    "description": "End with Food at 6 or higher",
+    "tagWeights": { "slow": 1, "explore": 1 },
+    "scoreBonus": 3,
+    "check": { "type": "resourceMin", "resource": "food", "value": 6 }
+  },
+  {
+    "id": "document_all",
+    "name": "Chronicler",
+    "description": "Visit every tile type in the pool",
+    "tagWeights": { "discover": 2, "explore": 2, "slow": 1 },
+    "scoreBonus": 6,
+    "check": { "type": "uniqueTiles", "value": 10 }
+  },
+  {
+    "id": "speed_runner",
+    "name": "Race the River",
+    "description": "Finish in 10 tiles or fewer",
+    "tagWeights": { "fast": 3, "slow": -3, "discover": -2 },
+    "scoreBonus": 6,
+    "check": { "type": "tilesMax", "value": 10 }
+  }
+]

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Downriver — Proof of Concept</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        background: #1a1a2e;
+        overflow: hidden;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+      }
+      #game-container {
+        width: 100vw;
+        height: calc(100vh - 220px);
+      }
+      #hud {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        background: rgba(14, 14, 24, 0.97);
+        border-top: 1px solid #333355;
+        padding: 8px 16px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 45vh;
+        overflow-y: auto;
+      }
+      #hud-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      #phase-badge {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 3px;
+        font-size: 11px;
+        font-weight: bold;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      #progress {
+        color: #888899;
+        font-size: 12px;
+        line-height: 1.5;
+        flex: 1;
+      }
+      #progress .warn { color: #ff8866; font-weight: bold; }
+      #status-bar {
+        color: #b0b0cc;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      #status-bar strong { color: #e8e8ff; font-size: 15px; }
+      #status-bar .event-desc { color: #9999bb; font-size: 13px; }
+      #status-bar .hint { color: #666688; font-size: 12px; }
+      #recap { font-size: 12px; line-height: 1.5; }
+      .vote-block {
+        background: rgba(30, 30, 50, 0.6);
+        border-radius: 4px;
+        padding: 8px 10px;
+        margin-top: 4px;
+      }
+      .vote-block.vote-active {
+        border: 1px solid #664444;
+        background: rgba(50, 30, 30, 0.5);
+      }
+      .vote-header {
+        font-weight: bold;
+        color: #aaaacc;
+        margin-bottom: 6px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .vote-line {
+        padding: 3px 0 3px 8px;
+        margin: 2px 0;
+      }
+      .vote-rationale { color: #777799; font-style: italic; }
+      .tie-banner {
+        color: #ff6666;
+        font-weight: bold;
+        margin-top: 6px;
+        font-size: 13px;
+      }
+      .majority { color: #66cc66; margin-top: 4px; }
+      .decision-recap {
+        margin-top: 6px;
+        padding: 6px 10px;
+        background: rgba(40, 60, 40, 0.4);
+        border-radius: 4px;
+        color: #aaccaa;
+      }
+      .delta-pos { color: #66cc66; }
+      .delta-neg { color: #cc6666; }
+      #endgame {
+        display: none;
+        padding: 10px;
+        background: rgba(30, 30, 50, 0.8);
+        border-radius: 6px;
+        text-align: center;
+      }
+      .endgame-win { color: #ffdd44; font-size: 18px; font-weight: bold; }
+      .endgame-loss { color: #ff6666; font-size: 18px; font-weight: bold; }
+      .endgame-reason { color: #aaaacc; margin: 6px 0; }
+      .endgame-scores { text-align: left; margin-top: 8px; font-size: 12px; line-height: 1.6; }
+      #actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .btn {
+        background: #444466;
+        color: #fff;
+        border: 1px solid #555577;
+        border-radius: 4px;
+        padding: 8px 16px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .btn:hover:not(:disabled) { background: #6666aa; }
+      .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+      .btn-primary { background: #3a6e3a; border-color: #4a8e4a; }
+      .btn-primary:hover:not(:disabled) { background: #4a9e4a; }
+      .btn-pulse { animation: pulse 1.5s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(74, 158, 74, 0.4); }
+        50% { box-shadow: 0 0 8px 3px rgba(74, 158, 74, 0.6); }
+      }
+      .btn-danger { background: #6e3a3a; border-color: #8e4a4a; }
+      .btn-danger:hover:not(:disabled) { background: #9e4a4a; }
+      .tie-label { color: #cc8888; font-size: 12px; font-weight: bold; }
+      #dynamic-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    </style>
+  </head>
+  <body>
+    <div id="game-container"></div>
+    <div id="hud">
+      <div id="hud-header">
+        <span id="phase-badge"></span>
+        <div id="progress"></div>
+      </div>
+      <div id="endgame"></div>
+      <div id="status-bar">Loading...</div>
+      <div id="recap"></div>
+      <div id="actions">
+        <button id="btn-explore" class="btn btn-primary" disabled>Explore</button>
+        <button id="btn-restart" class="btn">Restart</button>
+        <button id="btn-debug" class="btn">Debug</button>
+        <span style="color:#555;font-size:11px">Space = Explore</span>
+        <div id="dynamic-actions"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/hud.js"></script>
+  </body>
+</html>

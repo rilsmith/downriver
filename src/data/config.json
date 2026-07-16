@@ -1,0 +1,16 @@
+{
+  "food": 12,
+  "morale": 5,
+  "boat": 5,
+  "health": 5,
+  "maxFood": 14,
+  "maxMorale": 10,
+  "maxBoat": 10,
+  "maxHealth": 10,
+  "tilesToWin": 9,
+  "healthCriticalThreshold": 1,
+  "healthCriticalRounds": 2,
+  "moraleOverrideCost": 1,
+  "foodPerExplore": 1,
+  "naiveVoteRate": 0
+}

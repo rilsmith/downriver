@@ -1,0 +1,114 @@
+[
+  {
+    "id": "leader",
+    "name": "Leader",
+    "preferences": {
+      "morale": 3,
+      "fast": 2,
+      "safe": 1,
+      "slow": -2,
+      "risk": -1,
+      "discover": 0,
+      "boat_safe": 1,
+      "boat_risk": -1,
+      "repair": 1,
+      "explore": 0
+    },
+    "rationale": {
+      "morale": "Keep spirits up",
+      "fast": "We must press on",
+      "safe": "Prudent leadership",
+      "slow": "No more delays",
+      "risk": "Too dangerous",
+      "discover": "Science can wait",
+      "boat_safe": "Protect the expedition",
+      "boat_risk": "The boats won't survive",
+      "repair": "Fix what we can",
+      "explore": "Stay the course"
+    }
+  },
+  {
+    "id": "pathfinder",
+    "name": "Pathfinder",
+    "preferences": {
+      "explore": 3,
+      "safe": 2,
+      "slow": 1,
+      "risk": -2,
+      "fast": -1,
+      "discover": 1,
+      "morale": 0,
+      "boat_safe": 1,
+      "boat_risk": -2,
+      "repair": 1
+    },
+    "rationale": {
+      "explore": "Scout ahead first",
+      "safe": "I know these signs",
+      "slow": "Worth the detour",
+      "risk": "This path is deadly",
+      "fast": "We're rushing blind",
+      "discover": "Worth mapping",
+      "morale": "Whatever the group needs",
+      "boat_safe": "Safer route exists",
+      "boat_risk": "The river will kill us",
+      "repair": "Patch before we go"
+    }
+  },
+  {
+    "id": "engineer",
+    "name": "Engineer",
+    "preferences": {
+      "boat_safe": 3,
+      "repair": 3,
+      "safe": 2,
+      "boat_risk": -3,
+      "risk": -2,
+      "fast": -1,
+      "slow": 1,
+      "discover": -1,
+      "explore": 0,
+      "morale": 0
+    },
+    "rationale": {
+      "boat_safe": "Boats come first",
+      "repair": "These hulls need work",
+      "safe": "Protect the craft",
+      "boat_risk": "We'll lose the canoes",
+      "risk": "Equipment can't take it",
+      "fast": "Speed breaks things",
+      "slow": "Time to reinforce",
+      "discover": "Gear is more important",
+      "explore": "Focus on the boats",
+      "morale": "Boats over feelings"
+    }
+  },
+  {
+    "id": "naturalist",
+    "name": "Naturalist",
+    "preferences": {
+      "discover": 3,
+      "slow": 2,
+      "explore": 2,
+      "fast": -2,
+      "risk": -1,
+      "boat_risk": -1,
+      "safe": 0,
+      "morale": 0,
+      "boat_safe": -1,
+      "repair": -1
+    },
+    "rationale": {
+      "discover": "A remarkable specimen",
+      "slow": "Science requires time",
+      "explore": "So much to document",
+      "fast": "We'll miss everything",
+      "risk": "My notes aren't worth it",
+      "boat_risk": "The specimens matter more",
+      "safe": "Cautious observation",
+      "morale": "Discovery lifts spirits",
+      "boat_safe": "Knowledge before safety",
+      "repair": "The journal comes first"
+    }
+  }
+]

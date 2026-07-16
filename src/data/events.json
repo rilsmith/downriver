@@ -1,0 +1,477 @@
+[
+  {
+    "id": "departure",
+    "title": "The Expedition Begins",
+    "description": "The River of Doubt stretches before you. The men look to their leaders.",
+    "options": [
+      {
+        "id": "push_hard",
+        "text": "Push downstream immediately",
+        "consequences": { "food": -1, "morale": 1 },
+        "tags": ["fast", "risk"]
+      },
+      {
+        "id": "organize_camp",
+        "text": "Organize camp and ration supplies",
+        "consequences": { "food": 1, "morale": -1 },
+        "tags": ["safe", "slow"]
+      }
+    ]
+  },
+  {
+    "id": "calm_paddle",
+    "title": "Calm Waters",
+    "description": "The current is gentle. Birds call from the canopy.",
+    "options": [
+      {
+        "id": "paddle_on",
+        "text": "Paddle steadily downstream",
+        "consequences": { "food": 0 },
+        "tags": ["fast"]
+      },
+      {
+        "id": "study_banks",
+        "text": "Study the riverbanks for signs",
+        "consequences": { "morale": 1, "food": 0 },
+        "tags": ["explore", "discover", "slow"]
+      }
+    ]
+  },
+  {
+    "id": "rapids_approach",
+    "title": "Rapids Ahead",
+    "description": "The current quickens. The canoes groan against the rocks.",
+    "options": [
+      {
+        "id": "run_rapids",
+        "text": "Run the rapids",
+        "consequences": { "boat": -3, "health": -1 },
+        "tags": ["risk", "fast", "boat_risk"]
+      },
+      {
+        "id": "portage",
+        "text": "Portage through the jungle",
+        "consequences": { "food": -1, "boat": 1 },
+        "tags": ["safe", "slow", "boat_safe", "explore"]
+      }
+    ]
+  },
+  {
+    "id": "portage_decision",
+    "title": "Difficult Portage",
+    "description": "The river is impassable here. Gear must be carried through thick jungle.",
+    "options": [
+      {
+        "id": "lighten_load",
+        "text": "Lighten the load — discard specimens",
+        "consequences": { "food": 0, "morale": -1, "boat": 1 },
+        "tags": ["fast", "boat_safe"]
+      },
+      {
+        "id": "carry_all",
+        "text": "Carry everything, no matter the cost",
+        "consequences": { "health": -1, "food": -1 },
+        "tags": ["slow", "discover", "safe"]
+      }
+    ]
+  },
+  {
+    "id": "jungle_push",
+    "title": "Jungle Wall",
+    "description": "Vines and thorns block every path. The men are exhausted.",
+    "options": [
+      {
+        "id": "hack_through",
+        "text": "Hack through aggressively",
+        "consequences": { "health": -1, "food": 0 },
+        "tags": ["fast", "risk"]
+      },
+      {
+        "id": "find_trail",
+        "text": "Search for a native trail",
+        "consequences": { "food": -2, "morale": 1 },
+        "tags": ["safe", "slow", "explore"]
+      }
+    ]
+  },
+  {
+    "id": "hunt_decision",
+    "title": "Hunting Grounds",
+    "description": "Game tracks crisscross the mud. The men are hungry.",
+    "options": [
+      {
+        "id": "hunt_now",
+        "text": "Stop and hunt",
+        "consequences": { "food": 4, "morale": -1 },
+        "tags": ["slow", "safe"]
+      },
+      {
+        "id": "press_on",
+        "text": "Press on — no time to hunt",
+        "consequences": { "food": 0 },
+        "tags": ["fast", "risk"]
+      }
+    ]
+  },
+  {
+    "id": "village_encounter",
+    "title": "Village on the Bank",
+    "description": "Smoke rises from a settlement. Figures watch from the shore.",
+    "options": [
+      {
+        "id": "approach_peacefully",
+        "text": "Approach peacefully to trade",
+        "consequences": { "food": 3, "morale": 1, "boat": -1 },
+        "tags": ["safe", "slow", "explore"]
+      },
+      {
+        "id": "pass_quietly",
+        "text": "Pass quietly without stopping",
+        "consequences": { "morale": -1 },
+        "tags": ["fast"]
+      }
+    ]
+  },
+  {
+    "id": "rocky_shore",
+    "title": "Rocky Shore",
+    "description": "Sharp rocks line the channel. The hulls scrape dangerously.",
+    "options": [
+      {
+        "id": "navigate_carefully",
+        "text": "Navigate carefully between rocks",
+        "consequences": { "food": -1, "boat": -1 },
+        "tags": ["safe", "boat_safe", "slow"]
+      },
+      {
+        "id": "speed_through",
+        "text": "Speed through the gap",
+        "consequences": { "boat": -2, "health": -1 },
+        "tags": ["fast", "risk", "boat_risk"]
+      }
+    ]
+  },
+  {
+    "id": "fork_choice",
+    "title": "River Fork",
+    "description": "The river splits. One branch roars with rapids; the other winds calmly into jungle.",
+    "options": [
+      {
+        "id": "take_rapids_branch",
+        "text": "Take the rapids branch",
+        "consequences": { "boat": -2, "food": -1 },
+        "tags": ["fast", "risk", "boat_risk"]
+      },
+      {
+        "id": "take_calm_branch",
+        "text": "Take the calm branch",
+        "consequences": { "food": 0 },
+        "tags": ["safe", "slow", "explore"]
+      }
+    ]
+  },
+  {
+    "id": "waterfall_decision",
+    "title": "Waterfall",
+    "description": "A cataract blocks the river. The roar is deafening.",
+    "options": [
+      {
+        "id": "long_portage",
+        "text": "Long portage around the falls",
+        "consequences": { "food": -2, "health": -1, "boat": 1 },
+        "tags": ["safe", "slow", "boat_safe", "repair"]
+      },
+      {
+        "id": "lower_boats",
+        "text": "Lower boats down with ropes",
+        "consequences": { "boat": -1, "health": -1 },
+        "tags": ["risk", "fast", "boat_risk"]
+      }
+    ]
+  },
+  {
+    "id": "gorge_decision",
+    "title": "Narrow Gorge",
+    "description": "Cliffs squeeze the river into a churning channel.",
+    "options": [
+      {
+        "id": "run_gorge",
+        "text": "Run the gorge",
+        "consequences": { "boat": -2, "morale": 1 },
+        "tags": ["risk", "fast", "boat_risk", "morale"]
+      },
+      {
+        "id": "climb_out",
+        "text": "Climb out and portage",
+        "consequences": { "food": -2, "health": -1 },
+        "tags": ["safe", "slow", "boat_safe"]
+      }
+    ]
+  },
+  {
+    "id": "flood_decision",
+    "title": "Flooded Bank",
+    "description": "Recent rains have flooded the jungle edge. Progress is miserable.",
+    "options": [
+      {
+        "id": "wade_through",
+        "text": "Wade through the floodwater",
+        "consequences": { "health": -1, "food": 0 },
+        "tags": ["fast", "risk"]
+      },
+      {
+        "id": "wait_dry",
+        "text": "Wait for waters to recede",
+        "consequences": { "food": -2, "morale": -1 },
+        "tags": ["safe", "slow"]
+      }
+    ]
+  },
+  {
+    "id": "rest_decision",
+    "title": "Calm Pool",
+    "description": "A sheltered pool offers rare respite from the current.",
+    "options": [
+      {
+        "id": "rest_camp",
+        "text": "Make camp and rest",
+        "consequences": { "food": -1, "health": 1, "morale": 1 },
+        "tags": ["safe", "slow", "morale"]
+      },
+      {
+        "id": "collect_specimens",
+        "text": "Collect specimens from the shore",
+        "consequences": { "food": -1, "morale": -1 },
+        "tags": ["discover", "slow", "explore"]
+      }
+    ]
+  },
+  {
+    "id": "tributary_decision",
+    "title": "Tributary",
+    "description": "A side stream joins the main river. Strange plants line its banks.",
+    "options": [
+      {
+        "id": "explore_tributary",
+        "text": "Explore the tributary",
+        "consequences": { "food": -1, "health": -1 },
+        "tags": ["explore", "discover", "slow"]
+      },
+      {
+        "id": "stay_main",
+        "text": "Stay on the main channel",
+        "consequences": {},
+        "tags": ["fast"]
+      }
+    ]
+  },
+  {
+    "id": "shoals_decision",
+    "title": "Shoals",
+    "description": "Shallow rocks lurk just below the surface.",
+    "options": [
+      {
+        "id": "pole_through",
+        "text": "Pole carefully through",
+        "consequences": { "food": -1, "boat": -1 },
+        "tags": ["safe", "boat_safe", "slow"]
+      },
+      {
+        "id": "drag_boats",
+        "text": "Drag boats over the shoals",
+        "consequences": { "health": -1, "boat": -1 },
+        "tags": ["slow", "repair"]
+      }
+    ]
+  },
+  {
+    "id": "camp_decision",
+    "title": "Good Campsite",
+    "description": "A flat bank offers shelter. The men need rest.",
+    "options": [
+      {
+        "id": "full_rest",
+        "text": "Take a full day of rest",
+        "consequences": { "food": -2, "health": 1, "morale": 1 },
+        "tags": ["safe", "slow", "morale"]
+      },
+      {
+        "id": "quick_stop",
+        "text": "Quick stop, then move on",
+        "consequences": { "food": 0 },
+        "tags": ["fast"]
+      }
+    ]
+  },
+  {
+    "id": "log_decision",
+    "title": "Stranded Log",
+    "description": "A massive log blocks half the channel.",
+    "options": [
+      {
+        "id": "cut_through",
+        "text": "Cut a passage with axes",
+        "consequences": { "food": -1, "health": -1 },
+        "tags": ["slow", "repair"]
+      },
+      {
+        "id": "squeeze_past",
+        "text": "Squeeze past at speed",
+        "consequences": { "boat": -2 },
+        "tags": ["fast", "risk", "boat_risk"]
+      }
+    ]
+  },
+  {
+    "id": "disease_event",
+    "title": "Fever Spreads",
+    "description": "Two men shiver with fever. The jungle air is thick with disease.",
+    "options": [
+      {
+        "id": "treat_fever",
+        "text": "Stop and treat the sick",
+        "consequences": { "food": -2, "health": 1, "morale": 1 },
+        "tags": ["safe", "slow", "morale"]
+      },
+      {
+        "id": "push_through_fever",
+        "text": "Push on despite illness",
+        "consequences": { "health": -2, "morale": -1 },
+        "tags": ["fast", "risk"]
+      }
+    ]
+  },
+  {
+    "id": "supply_shortage",
+    "title": "Rations Running Low",
+    "description": "Food stores are dangerously low. The men eye each portion with hunger.",
+    "options": [
+      {
+        "id": "strict_rations",
+        "text": "Enforce strict rations",
+        "consequences": { "morale": -2, "food": 1 },
+        "tags": ["safe", "slow"]
+      },
+      {
+        "id": "forage_desperate",
+        "text": "Desperate foraging expedition",
+        "consequences": { "health": -1, "food": 2 },
+        "tags": ["risk", "explore"]
+      }
+    ]
+  },
+  {
+    "id": "boat_damage",
+    "title": "Hull Breach",
+    "description": "A canoe has sprung a leak. Water pools at the bottom.",
+    "options": [
+      {
+        "id": "repair_now",
+        "text": "Beach and repair immediately",
+        "consequences": { "food": -1, "boat": 2 },
+        "tags": ["safe", "repair", "boat_safe", "slow"]
+      },
+      {
+        "id": "patch_afloat",
+        "text": "Patch it while floating",
+        "consequences": { "boat": -1 },
+        "tags": ["fast", "risk", "boat_risk"]
+      }
+    ]
+  },
+  {
+    "id": "morale_crisis",
+    "title": "Mutinous Whispers",
+    "description": "The men grumble. Some talk of turning back.",
+    "options": [
+      {
+        "id": "inspire_speech",
+        "text": "Give an inspiring speech",
+        "consequences": { "morale": 2, "food": -1 },
+        "tags": ["morale", "slow"]
+      },
+      {
+        "id": "hard_march",
+        "text": "Order a hard march downstream",
+        "consequences": { "morale": -1, "food": -1 },
+        "tags": ["fast"]
+      }
+    ]
+  },
+  {
+    "id": "storm_event",
+    "title": "Sudden Storm",
+    "description": "Thunder rolls. Rain hammers the canoes.",
+    "options": [
+      {
+        "id": "take_shelter",
+        "text": "Take shelter on shore",
+        "consequences": { "food": -1, "boat": 1 },
+        "tags": ["safe", "slow", "boat_safe"]
+      },
+      {
+        "id": "ride_storm",
+        "text": "Ride out the storm on the water",
+        "consequences": { "boat": -2, "health": -1 },
+        "tags": ["fast", "risk", "boat_risk"]
+      }
+    ]
+  },
+  {
+    "id": "native_trail",
+    "title": "Hidden Trail",
+    "description": "The pathfinder spots a faint trail through the undergrowth.",
+    "options": [
+      {
+        "id": "follow_trail",
+        "text": "Follow the trail",
+        "consequences": { "food": -1, "morale": 1 },
+        "tags": ["explore", "safe", "slow"]
+      },
+      {
+        "id": "ignore_trail",
+        "text": "Stay on the river",
+        "consequences": {},
+        "tags": ["fast"]
+      }
+    ]
+  },
+  {
+    "id": "specimen_crisis",
+    "title": "Specimen Dilemma",
+    "description": "The naturalist's collection weighs down the boats. The engineer demands they be thrown overboard.",
+    "options": [
+      {
+        "id": "keep_specimens",
+        "text": "Keep the specimens",
+        "consequences": { "boat": -2, "morale": -1 },
+        "tags": ["discover", "slow"]
+      },
+      {
+        "id": "jettison_specimens",
+        "text": "Jettison the heaviest specimens",
+        "consequences": { "boat": 1, "morale": -2 },
+        "tags": ["fast", "boat_safe"]
+      }
+    ]
+  },
+  {
+    "id": "arrival",
+    "title": "The River's End",
+    "description": "The current slows. The jungle opens. You have reached the river's mouth.",
+    "options": [
+      {
+        "id": "celebrate",
+        "text": "Celebrate survival",
+        "consequences": { "morale": 2 },
+        "tags": ["morale"]
+      },
+      {
+        "id": "document_arrival",
+        "text": "Document the arrival",
+        "consequences": { "morale": 1 },
+        "tags": ["discover", "slow"]
+      }
+    ]
+  }
+]

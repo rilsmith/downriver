@@ -1,0 +1,209 @@
+[
+  {
+    "id": "river_source",
+    "name": "River Source",
+    "type": "source",
+    "edges": { "north": "blocked", "east": "jungle", "south": "river", "west": "jungle" },
+    "eventId": "departure",
+    "movementCost": 0,
+    "placementWeight": 0,
+    "isStart": true,
+    "color": 4886754
+  },
+  {
+    "id": "calm_river",
+    "name": "Calm River",
+    "type": "river",
+    "edges": { "north": "river", "east": "jungle", "south": "river", "west": "blocked" },
+    "eventId": "calm_paddle",
+    "movementCost": 1,
+    "placementWeight": 8,
+    "color": 4886754
+  },
+  {
+    "id": "calm_river_2",
+    "name": "Gentle Bend",
+    "type": "river",
+    "edges": { "north": "river", "east": "blocked", "south": "river", "west": "jungle" },
+    "eventId": "calm_paddle",
+    "movementCost": 1,
+    "placementWeight": 8,
+    "color": 4886754
+  },
+  {
+    "id": "rapids",
+    "name": "Rapids",
+    "type": "rapids",
+    "edges": { "north": "river", "east": "blocked", "south": "river", "west": "jungle" },
+    "eventId": "rapids_approach",
+    "movementCost": 1,
+    "placementWeight": 5,
+    "color": 13369344
+  },
+  {
+    "id": "rapids_2",
+    "name": "White Water",
+    "type": "rapids",
+    "edges": { "north": "river", "east": "jungle", "south": "river", "west": "blocked" },
+    "eventId": "rapids_approach",
+    "movementCost": 1,
+    "placementWeight": 4,
+    "color": 13369344
+  },
+  {
+    "id": "portage",
+    "name": "Portage Trail",
+    "type": "portage",
+    "edges": { "north": "river", "east": "portage", "south": "river", "west": "portage" },
+    "eventId": "portage_decision",
+    "movementCost": 2,
+    "placementWeight": 5,
+    "color": 9127187
+  },
+  {
+    "id": "dense_jungle",
+    "name": "Dense Jungle",
+    "type": "jungle",
+    "edges": { "north": "river", "east": "blocked", "south": "jungle", "west": "jungle" },
+    "eventId": "jungle_push",
+    "movementCost": 2,
+    "placementWeight": 4,
+    "color": 2263842,
+    "isSide": true
+  },
+  {
+    "id": "hunting_grounds",
+    "name": "Hunting Grounds",
+    "type": "hunt",
+    "edges": { "north": "jungle", "east": "jungle", "south": "blocked", "west": "blocked" },
+    "eventId": "hunt_decision",
+    "movementCost": 1,
+    "placementWeight": 3,
+    "color": 4480780,
+    "isSide": true
+  },
+  {
+    "id": "village",
+    "name": "Village",
+    "type": "village",
+    "edges": { "north": "river", "east": "blocked", "south": "blocked", "west": "jungle" },
+    "eventId": "village_encounter",
+    "movementCost": 1,
+    "placementWeight": 3,
+    "color": 12095206,
+    "isSide": true
+  },
+  {
+    "id": "rocky_shore",
+    "name": "Rocky Shore",
+    "type": "river",
+    "edges": { "north": "river", "east": "blocked", "south": "river", "west": "blocked" },
+    "eventId": "rocky_shore",
+    "movementCost": 1,
+    "placementWeight": 5,
+    "color": 6710886
+  },
+  {
+    "id": "river_fork",
+    "name": "River Fork",
+    "type": "fork",
+    "edges": { "north": "river", "east": "river", "south": "river", "west": "blocked" },
+    "eventId": "fork_choice",
+    "movementCost": 1,
+    "placementWeight": 2,
+    "color": 4886754,
+    "isFork": true
+  },
+  {
+    "id": "waterfall",
+    "name": "Waterfall",
+    "type": "waterfall",
+    "edges": { "north": "river", "east": "blocked", "south": "portage", "west": "blocked" },
+    "eventId": "waterfall_decision",
+    "movementCost": 2,
+    "placementWeight": 2,
+    "color": 8900331
+  },
+  {
+    "id": "narrow_gorge",
+    "name": "Narrow Gorge",
+    "type": "rapids",
+    "edges": { "north": "river", "east": "blocked", "south": "river", "west": "blocked" },
+    "eventId": "gorge_decision",
+    "movementCost": 1,
+    "placementWeight": 3,
+    "color": 10066329
+  },
+  {
+    "id": "flooded_bank",
+    "name": "Flooded Bank",
+    "type": "jungle",
+    "edges": { "north": "river", "east": "jungle", "south": "river", "west": "blocked" },
+    "eventId": "flood_decision",
+    "movementCost": 2,
+    "placementWeight": 4,
+    "color": 2263842
+  },
+  {
+    "id": "calm_pool",
+    "name": "Calm Pool",
+    "type": "river",
+    "edges": { "north": "river", "east": "blocked", "south": "river", "west": "jungle" },
+    "eventId": "rest_decision",
+    "movementCost": 1,
+    "placementWeight": 6,
+    "color": 4886754
+  },
+  {
+    "id": "tributary",
+    "name": "Tributary",
+    "type": "river",
+    "edges": { "north": "river", "east": "river", "south": "blocked", "west": "blocked" },
+    "eventId": "tributary_decision",
+    "movementCost": 1,
+    "placementWeight": 2,
+    "color": 3566197,
+    "isSide": true
+  },
+  {
+    "id": "shoals",
+    "name": "Shoals",
+    "type": "rapids",
+    "edges": { "north": "river", "east": "blocked", "south": "river", "west": "jungle" },
+    "eventId": "shoals_decision",
+    "movementCost": 1,
+    "placementWeight": 4,
+    "color": 13369344
+  },
+  {
+    "id": "camp_site",
+    "name": "Camp Site",
+    "type": "portage",
+    "edges": { "north": "river", "east": "jungle", "south": "river", "west": "blocked" },
+    "eventId": "camp_decision",
+    "movementCost": 1,
+    "placementWeight": 5,
+    "color": 9127187
+  },
+  {
+    "id": "stranded_log",
+    "name": "Stranded Log",
+    "type": "river",
+    "edges": { "north": "river", "east": "blocked", "south": "river", "west": "blocked" },
+    "eventId": "log_decision",
+    "movementCost": 1,
+    "placementWeight": 4,
+    "color": 6710886
+  },
+  {
+    "id": "river_mouth",
+    "name": "River Mouth",
+    "type": "mouth",
+    "edges": { "north": "river", "east": "blocked", "south": "blocked", "west": "blocked" },
+    "eventId": "arrival",
+    "movementCost": 0,
+    "placementWeight": 0,
+    "isEnd": true,
+    "color": 16766720
+  }
+]
